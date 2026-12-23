@@ -1,0 +1,94 @@
+<div class="container-divider"></div>
+  <div class="container">
+<!--   <nav class="sub-nav">
+    {{breadcrumbs}} -->
+<!--     <div class="search-container">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-icon" aria-hidden="true">
+        <circle cx="4.5" cy="4.5" r="4" fill="none" stroke="currentColor"/>
+        <path stroke="currentColor" stroke-linecap="round" d="M11 11L7.5 7.5"/>
+      </svg>
+      {{search scoped=settings.scoped_kb_search submit=false}}
+    </div> -->
+<!--   </nav> -->
+      <nav class="custom-breadcrumbs" aria-label="Breadcrumb">
+        <ol itemscope itemtype="http://schema.org/BreadcrumbList" class="cb-list">
+          {{!-- Home link --}}
+          <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" class="cb-item">
+            <a itemprop="item" href="{{help_center.url}}">
+              <span itemprop="name">{{dc 'hc-home'}}</span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </li>
+
+          {{!-- Current category --}}
+          <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" class="cb-item cb-current" aria-current="page">
+            <span itemprop="name">{{category.name}}</span>
+            <meta itemprop="position" content="2" />
+          </li>
+        </ol>
+    	</nav>
+	</div>
+
+<section id="main-content" class="section search-results-hero article-hero">
+    <div class="hero-inner">
+      <div class="custom-search-container-search-results" id="category-custom-search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" focusable="false" class="search-icon" aria-hidden="true">
+            <path d="M17.4995 17.5L13.8828 13.8833" stroke="#71717A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z" stroke="#71717A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input 
+              type="text"
+              id="custom-search"
+              placeholder="{{dc 'hc-search_bar_text'}}"
+              autocomplete="on"
+            />
+            <button type="button" class="clear-btn" id="clear-search">✕</button>
+            <button type="button" class="search-btn-search-results">{{dc 'hc-search_button'}}</button>
+            <ul
+              id="search-suggestions"
+              data-no-results="{{dc 'hc-no_result_search'}}"
+              data-results-title="{{dc 'hc-search_results'}}"
+              data-loading-content="{{dc 'hc-loading_content'}}"
+            ></ul>
+        </div>
+      </div>
+  </section>
+
+ <div class="container">
+  <div class="mobile-only-category">
+  <button
+    type="button"
+    id="back-button"
+    class="mobile-only back-btn"
+    aria-label="Go back"
+  >
+    <img src="{{asset 'back-icon.svg'}}" alt="Back" class="back-icon">
+    Back
+  </button>
+
+  <button
+    type="button"
+    id="toggle-category-sidebar"
+    class="mobile-only category-toggle-btn"
+    aria-expanded="false"
+  >
+    <span class="btn-label">{{dc 'hc-categories'}}</span>
+  </button>
+</div>
+
+     <div>
+<!-- Two-pane layout -->
+  <div class="help-center-wrapper">
+    <!-- Left Pane: Categories & Sections -->
+    <aside id="category-sidebar" class="category-sidebar" data-sidebar-title="{{dc 'hc-categories'}}" data-loading-content="{{dc 'hc-loading_content'}}">
+      <!-- JS will populate categories & sections here -->
+    </aside>
+
+    <!-- Right Pane: Category Content -->
+    <main id="category-main" class="category-main" data-loading-content="{{dc 'hc-loading_content'}}" data-min-read-label="{{dc 'hc_article_feedback-min_read'}}" data-chevron-up="{{asset 'chevron-up.svg'}}" 
+     data-chevron-down="{{asset 'chevron-down.svg'}}" data-article="{{asset 'article.svg'}}" data-chevron-right="{{asset 'chevron-right.svg'}}" data-time="{{asset 'time.svg'}}">
+      <!-- JS will populate category content here -->
+    </main>
+  </div>
+</div>
+

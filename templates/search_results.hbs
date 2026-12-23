@@ -1,0 +1,553 @@
+<div class="container-divider"></div>
+	<div class="container">
+<!--   <nav class="sub-nav">
+    {{breadcrumbs}}
+    <div class="search-container">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-icon" aria-hidden="true">
+        <circle cx="4.5" cy="4.5" r="4" fill="none" stroke="currentColor"/>
+        <path stroke="currentColor" stroke-linecap="round" d="M11 11L7.5 7.5"/>
+      </svg>
+      {{search submit=false}}
+    </div>
+  </nav> -->
+    <nav class="custom-breadcrumbs" aria-label="Breadcrumb">
+        <ol itemscope itemtype="http://schema.org/BreadcrumbList" class="cb-list">
+
+          {{!-- Home link --}}
+          <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" class="cb-item">
+            <a itemprop="item" href="{{help_center.url}}">
+              <span itemprop="name">{{dc 'hc-home'}}</span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </li>
+
+          {{!-- Search Results --}}
+          <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" class="cb-item cb-current" aria-current="page">
+            <span itemprop="name">{{dc 'hc-search_results'}}</span>
+            <meta itemprop="position" content="2" />
+          </li>
+
+        </ol>
+    </nav>
+  </div>
+  <section id="main-content" class="section search-results-hero" style="background-image: url('{{asset "Search.png"}}');">
+    <div class="hero-inner">
+      <div class="search-results-text">{{dc 'hc-search_results'}}</div>
+      <div class="custom-search-container-search-results">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" focusable="false" class="search-icon" aria-hidden="true">
+            <path d="M17.4995 17.5L13.8828 13.8833" stroke="#71717A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z" stroke="#71717A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input 
+              type="text"
+              id="custom-search"
+              placeholder="{{dc 'hc-search_bar_text'}}"
+              autocomplete="on"
+            />
+            <button type="button" class="clear-btn" id="clear-search">✕</button>
+            <button type="button" class="search-btn-search-results">{{dc 'hc-search_button'}}</button>
+            <ul
+              id="search-suggestions"
+              data-no-results="{{dc 'hc-no_result_search'}}"
+              data-results-title="{{dc 'hc-search_results'}}"
+              data-loading-content="{{dc 'hc-loading_content'}}"
+            ></ul>
+        </div>
+      </div>
+  </section>
+<div class="container">
+  <div class="search-results">
+<!--     <aside class="search-results-sidebar">
+      {{#if source_filters}}
+        <section class="filters-in-section collapsible-sidebar">
+          <button type="button" class="collapsible-sidebar-toggle" aria-expanded="false" aria-label="{{t 'search_result_source_menu'}}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon">
+              <path stroke="currentColor" stroke-linecap="round" d="M3 9l6-6m0 6L3 3"/>
+            </svg>
+          </button>
+          <h3 class="collapsible-sidebar-title sidenav-title">{{t 'filter_source'}}</h3>
+          <ul class="multibrand-filter-list multibrand-filter-list--collapsed">
+            {{#each source_filters}}
+              <li>
+              {{#if selected}}
+                <a href="{{url}}" class="sidenav-item current" aria-current="page">
+              {{else}}
+                <a href="{{url}}" class="sidenav-item">
+              {{/if}}
+                  <span class="sidenav-subitem filter-name">{{name}}</span>
+                  <span class="sidenav-subitem doc-count">({{count}})</span>
+                </a>
+              </li>
+            {{/each}}
+            <button class="see-all-filters" aria-hidden="true" aria-label="{{t 'show_more_sources'}}">{{t 'show_more_sources'}}</button>
+          </ul>
+        </section>
+      {{/if}}
+      {{#if type_filters}}
+        <section class="filters-in-section collapsible-sidebar">
+          <button type="button" class="collapsible-sidebar-toggle" aria-expanded="false" aria-label="{{t 'search_result_type_menu'}}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon">
+              <path stroke="currentColor" stroke-linecap="round" d="M3 9l6-6m0 6L3 3"/>
+            </svg>
+          </button>
+          <h3 class="collapsible-sidebar-title sidenav-title">{{t 'filter_type'}}</h3>
+          <ul class="multibrand-filter-list multibrand-filter-list--collapsed">
+            {{#each type_filters}}
+              <li>
+              {{#if selected}}
+                <a href="{{url}}" class="sidenav-item current" aria-current="page">
+              {{else}}
+                <a href="{{url}}" class="sidenav-item">
+              {{/if}}
+                  <span class="sidenav-subitem filter-name">{{name}}</span>
+                  <span class="sidenav-subitem doc-count">({{count}})</span>
+                </a>
+              </li>
+            {{/each}}
+          </ul>
+        </section>
+      {{/if}}
+      {{#if subfilters}}
+        <section class="filters-in-section collapsible-sidebar">
+          <button type="button" class="collapsible-sidebar-toggle" aria-expanded="false" aria-label="{{t 'search_result_subfilter_menu'}}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon">
+              <path stroke="currentColor" stroke-linecap="round" d="M3 9l6-6m0 6L3 3"/>
+            </svg>
+          </button>
+          {{#is current_filter.identifier 'knowledge_base'}}
+            <h3 class="collapsible-sidebar-title sidenav-title">{{t 'filter_by_category'}}</h3>
+          {{/is}}
+          {{#is current_filter.identifier 'community'}}
+            <h3 class="collapsible-sidebar-title sidenav-title">{{t 'filter_by_topic'}}</h3>
+          {{/is}}
+          <ul class="multibrand-filter-list multibrand-filter-list--collapsed">
+            {{#each subfilters}}
+              <li>
+                {{#if selected}}
+                  <a href="{{url}}" class="sidenav-item current" aria-current="page">
+                {{else}}
+                  <a href="{{url}}" class="sidenav-item">
+                {{/if}}
+                  <span class="sidenav-subitem filter-name">{{name}}</span>
+                  <span class="sidenav-subitem doc-count">({{count}})</span>
+                </a>
+              </li>
+            {{/each}}
+            {{#is current_filter.identifier 'knowledge_base'}}
+              <button class="see-all-filters" aria-hidden="true" aria-label="{{t 'show_more_categories'}}">{{t 'show_more_categories'}}</button>
+            {{/is}}
+            {{#is current_filter.identifier 'community'}}
+              <button class="see-all-filters" aria-hidden="true" aria-label="{{t 'show_more_topics'}}">{{t 'show_more_topics'}}</button>
+            {{/is}}
+          </ul>
+        </section>
+      {{/if}}
+      {{#if content_tag_filters}}
+        <section class="filters-in-section collapsible-sidebar">
+          <button type="button" class="collapsible-sidebar-toggle" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon">
+              <path stroke="currentColor" stroke-linecap="round" d="M3 9l6-6m0 6L3 3"/>
+            </svg>
+          </button>
+          <h3 class="collapsible-sidebar-title sidenav-title">{{t 'filter_content_tag'}}</h3>
+          <ul class="multibrand-filter-list multibrand-filter-list--collapsed">
+            {{#each content_tag_filters}}
+            	{{#if selected}}
+                <li class="sidenav-tag">
+                  <div class="content-tag">
+                    <span class="label">{{name}}</span>
+                    <a href="{{url}}" aria-current="page">
+                      <span>
+                        <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false"  aria-hidden="true" >
+                            <path stroke="currentColor" stroke-linecap="round" d="M3 9l6-6m0 6L3 3"/>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              {{/if}}
+            {{/each}}
+          </ul>
+        </section>
+      {{/if}}
+    </aside> -->
+
+    <section id="main-content" class="search-results-column">
+      {{#if settings.show_generative_answers}} {{generative_answers}} {{/if}}
+        <div class="search-header-row">
+          <h1 class="search-results-subheading" data-results-count="{{results_count}}" id="search-heading">
+            {{#if results}}
+              {{dc 'hc-search_results_for'}} "{{query}}"
+            {{else}}
+              {{dc 'hc-no_result_search'}} "{{query}}"
+            {{/if}}
+          </h1>
+          <!-- Container for category tabs -->
+          <div id="category-tabs" class="category-tabs">
+            <!-- Tabs will be injected here by JS -->
+          </div>
+				</div>
+      {{#if results}}
+        <ul class="search-results-list">
+          {{#each results}}
+            <li>
+              <article>
+                <header>
+                  <div class="search-result-title-container">
+                    <h2 class="search-result-title">
+                      <a href="{{url}}" {{#if is_external}} target="_blank" {{/if}}>
+                        {{title}}
+                        {{#if is_external}}
+                          <svg viewBox="0 0 12 12" height="12" id="zd-svg-icon-12-new-window-fill">
+                            <path fill="none" stroke="currentColor" stroke-linecap="round" d="M10.5 8.5V10c0 .28-.22.5-.5.5H2c-.28 0-.5-.22-.5-.5V2c0-.28.22-.5.5-.5h1.5M6 6l4-4"></path>
+                            <path fill="currentColor" d="M10.5 6.5a.47.47 0 0 1-.35-.15l-4.5-4.5a.474.474 0 0 1-.11-.54C5.62 1.12 5.8 1 6 1h4c.55 0 1 .45 1 1v4c0 .2-.12.38-.31.46-.06.03-.13.04-.19.04z"></path>
+                          </svg>
+                        {{/if}}
+                      </a>
+                    </h2>
+<!--                     <div class="search-result-icons">
+                      {{#if vote_sum}}
+                        <span class="search-result-votes">
+                          <span class="visibility-hidden">
+                            {{t 'votes_sum' count=vote_sum}}
+                          </span>
+                          <span aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-result-votes-icon">
+                              <g fill="none" stroke="currentColor">
+                                <path stroke-linejoin="round" d="M10.77 4.5a.73.73 0 01.73.73C11.43 7 11.21 11.5 10 11.5H5a.5.5 0 01-.5-.5V4.5s1-.5 1-3a1 1 0 012 0v3z"/>
+                                <rect width="2" height="7" x=".5" y="4.5" rx=".5" ry=".5"/>
+                              </g>
+                            </svg>
+                            {{vote_sum}}
+                          </span>
+                        </span>
+                      {{/if}}
+                      {{#if comment_count}}
+                        <span class="search-result-meta-count">
+                          <span class="visibility-hidden">
+                            {{t 'comments_count' count=comment_count}}
+                          </span>
+                          <span aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-result-meta-count-icon">
+                              <path fill="none" stroke="currentColor" d="M1 .5h10c.3 0 .5.2.5.5v7c0 .3-.2.5-.5.5H6l-2.6 2.6c-.3.3-.9.1-.9-.4V8.5H1C.7 8.5.5 8.3.5 8V1C.5.7.7.5 1 .5z"/>
+                            </svg>
+                            {{comment_count}}
+                          </span>
+                        </span>
+                      {{/if}}
+                    </div> -->
+                  </div>
+                  
+                </header>
+                <p class="search-result-description">{{text}}</p>
+                <div class="search-result-meta-container">
+                    <nav 
+                      {{#is type 'article'}}aria-label='{{t 'article_location_with_title' title=title}}'{{/is}}
+                      {{#is type 'community_post'}}aria-label='{{t 'post_location_with_title' title=title}}'{{/is}}
+                      {{#is type 'external_content_record'}}aria-label='{{t 'external_content_location_with_title' title=title}}'{{/is}}
+                    >
+                      <ol class="breadcrumbs search-result-breadcrumbs">
+                        {{#each path_steps}}
+                          {{#if @first}}
+                            <li><a href="{{url}}" target="{{target}}">{{name}}</a></li>
+                          {{/if}}
+                        {{/each}}
+											</ol>
+                    </nav>
+<!--                     {{#unless is_external}}
+                      <span class="meta-data">{{author.name}}</span>
+                    {{/unless}}
+                    <span class="meta-data">{{date created_at}}</span> -->
+                  </div>
+              </article>
+            </li>
+          {{/each}}
+        </ul>
+      {{else}}
+         <div class="no-results-found" style="padding:24px 0;text-align:center;">
+          <img
+            src="{{asset 'no-result.png'}}"
+            alt="{{dc 'hc-no_result_search'}}"           
+          />
+    		<div class="no-result-text">
+      			{{dc 'hc-no_result_search'}} "{{query}}"
+    		</div>
+        <div class="no-result-text2">
+          {{dc 'hc-no_result_search_sub'}}
+        </div>
+  	</div>
+      {{/if}}
+    </section>
+  </div>
+  {{pagination}}
+<!--   <div id="custom-pagination"></div> -->
+</div>
+
+<script>
+  
+(function () {
+  const path = window.location.pathname; // /hc/zh-cn/search
+  const isSearchPage = path.endsWith("/search");
+ 
+  if (!isSearchPage) return;
+ 
+  const match = path.match(/^\/hc\/([^/]+)/);
+  if (!match) return;
+ 
+  const locale = match[1].toLowerCase();
+
+  function isLocale(localeValue, base) {
+    return localeValue === base || localeValue.startsWith(base + "-");
+  }
+ 
+  // Allow EN + zh-cn + Arabic + Thai + Vietnamese search (keep other locales behaving as before)
+  const isEnglish = isLocale(locale, "en");
+  const isArabic = isLocale(locale, "ar");
+  const isThai = isLocale(locale, "th");
+  const isVietnamese = isLocale(locale, "vi");
+  if (!isEnglish && locale !== "zh-cn" && !isArabic && !isThai && !isVietnamese) {
+    window.location.replace(`/hc/${locale}`);
+  }
+})();
+  
+  
+document.addEventListener("DOMContentLoaded", function () {
+  
+  // category tabs
+  const tabsContainer = document.getElementById("category-tabs");
+  if (!tabsContainer) return;
+
+  // Extract breadcrumb category
+  var breadcrumbCategory = "";
+  var bcEl = document.querySelector(".breadcrumbs li:nth-child(2) a");
+  if (bcEl) breadcrumbCategory = (bcEl.innerText || "").trim();
+
+  // Heading element
+  const heading = document.getElementById("search-heading");
+
+  // Query
+  const query = new URLSearchParams(window.location.search).get("query") || "";
+  heading.innerHTML = `${"{{dc 'hc-search_results_for'}}"} "${query}"`;
+
+  // Ensure we fetch categories for the current locale (needed for zh-cn parity)
+  const pathLocaleMatch = window.location.pathname.match(/^\/hc\/([^/]+)/);
+  const pathLocale = (pathLocaleMatch ? pathLocaleMatch[1] : "en-us").toLowerCase();
+  const localeParam = encodeURIComponent(pathLocale);
+
+  fetch(`/api/v2/help_center/categories.json?locale=${localeParam}`)
+    .then(response => {
+      if (!response.ok) throw new Error("Failed to fetch categories");
+      return response.json();
+    })
+    .then(data => {
+      if (!data || !data.categories) return;
+
+      const categories = data.categories;
+
+      // Sort categories alphabetically
+      const sortedCategories = categories.sort((a, b) => a.name.localeCompare(b.name));
+
+      // Create "All Categories" tab (use DC key you provided)
+      const allCategoriesLabel = "{{dc 'hc-categories'}}";
+      const allTab = document.createElement("button");
+      allTab.className = "category-tab";
+      allTab.textContent = allCategoriesLabel;
+      tabsContainer.appendChild(allTab);
+
+      // Create tabs for each category
+      sortedCategories.forEach(cat => {
+        const tab = document.createElement("button");
+        tab.className = "category-tab";
+        tab.textContent = cat.name; // display name
+        tabsContainer.appendChild(tab);
+      });
+
+      const tabButtons = tabsContainer.querySelectorAll(".category-tab");
+
+      // Apply initial active state based on breadcrumb
+      let activeSet = false;
+      tabButtons.forEach(btn => {
+        if (btn.textContent === breadcrumbCategory) {
+          btn.classList.add("active");
+          activeSet = true;
+        }
+      });
+
+      // If no match, default to All Categories
+      if (!activeSet) allTab.classList.add("active");
+
+      // Tab click handler
+         tabButtons.forEach((btn) => {
+  btn.addEventListener("click", function () {
+    tabButtons.forEach((b) => b.classList.remove("active"));
+    this.classList.add("active");
+
+    const selectedCategoryName = this.textContent.trim();
+    const resultsList = document.querySelector(".search-results-list");
+    if (!resultsList) return;
+
+    // Result items (only LI items are actual results)
+    const resultLis = Array.from(resultsList.querySelectorAll(":scope > li"));
+
+    // Create / reuse a SINGLE no-results DIV
+    let noResultEl = resultsList.querySelector(":scope > .no-results-found");
+
+    if (!noResultEl) {
+      noResultEl = document.createElement("div");
+      noResultEl.className = "no-results-found";
+      noResultEl.style.display = "none";
+      noResultEl.style.padding = "24px 0";
+      noResultEl.style.textAlign = "center";
+
+      var assetsNoResult = "{{asset 'no-result.png'}}";
+      noResultEl.innerHTML = `
+        <img
+          src="${assetsNoResult}"
+          alt="{{dc 'hc-no_result_search'}}"
+        />
+        <div class="no-result-text">
+      			{{dc 'hc-no_result_search'}} "{{query}}"
+    		</div>
+<!--   			<div class="no-result-text2">
+          {{dc 'hc-no_result_search_sub'}}
+        </div> -->
+      `;
+
+      resultsList.appendChild(noResultEl);
+    }
+
+    // Always hide it first
+    noResultEl.style.display = "none";
+
+    // All categories => show all results, hide no results block
+    if (selectedCategoryName === allCategoriesLabel) {
+      resultLis.forEach((li) => (li.style.display = ""));
+      return;
+    }
+
+    // Filter
+    let hasMatch = false;
+
+    resultLis.forEach((li) => {
+      var articleBreadcrumb = "";
+      var articleBcEl = li.querySelector(".search-result-breadcrumbs li:first-child a");
+      if (articleBcEl) articleBreadcrumb = (articleBcEl.innerText || "").trim();
+
+      const match = articleBreadcrumb === selectedCategoryName;
+      li.style.display = match ? "" : "none";
+      if (match) hasMatch = true;
+    });
+
+    // Show no-results block ONLY if nothing matched
+    if (!hasMatch) noResultEl.style.display = "block";
+  });
+});
+
+      // Trigger initial filtering
+      const initiallyActiveTab = tabsContainer.querySelector(".category-tab.active");
+      if (initiallyActiveTab) initiallyActiveTab.click();
+    })
+    .catch(err => console.error("Error fetching categories:", err));
+  
+  // highlight query in article title
+const searchQuery = new URLSearchParams(window.location.search).get("query");
+  if (!searchQuery) return;
+
+  const titles = document.querySelectorAll(".search-result-title a");
+
+  titles.forEach((titleEl) => {
+    const originalText = titleEl.textContent;
+    const regex = new RegExp(`(${searchQuery})`, "ig");
+
+    // If the keyword exists in title → highlight it
+    const newHTML = originalText.replace(regex, `<span class="highlight">$1</span>`);
+    titleEl.innerHTML = newHTML;
+  });
+  
+  // custom pagination 
+  const paginationContainer = document.getElementById("custom-pagination");
+if (!paginationContainer) return;
+
+// Get current page from URL query param (fixes active highlight)
+const urlParams = new URLSearchParams(window.location.search);
+const currentPage = parseInt(urlParams.get("page")) || 1;
+
+// Total results and last page
+var resultsCount = 0;
+var subEl = document.querySelector(".search-results-subheading");
+if (subEl && subEl.dataset && subEl.dataset.resultsCount) {
+  resultsCount = parseInt(subEl.dataset.resultsCount || "0");
+}
+const resultsPerPage = 10;
+const lastPage = Math.ceil(resultsCount / resultsPerPage);
+
+// Helper: update page in URL
+function updateQueryParam(url, key, value) {
+  const re = new RegExp("([?&])" + key + "=\\d+", "i");
+  if (url.match(re)) return url.replace(re, `$1${key}=${value}`);
+  return url.includes("?") ? url + `&${key}=${value}` : url + `?${key}=${value}`;
+}
+
+// Helper: create a page button
+function createPageButton(label, page, disabled = false, active = false) {
+  const btn = document.createElement("button");
+  btn.textContent = label;
+  btn.className = "custom-page-btn";
+  if (active) btn.classList.add("active");
+  if (disabled) btn.disabled = true;
+  btn.addEventListener("click", () => {
+    window.location.href = updateQueryParam(window.location.href, "page", page);
+  });
+  return btn;
+}
+
+// Build pagination
+const fragment = document.createDocumentFragment();
+
+// << and <
+fragment.appendChild(createPageButton("<<", 1, currentPage === 1));
+fragment.appendChild(createPageButton("<", Math.max(currentPage - 1, 1), currentPage === 1));
+
+if (lastPage <= 5) {
+  // Show all pages if few
+  for (let i = 1; i <= lastPage; i++) {
+    fragment.appendChild(createPageButton(i, i, false, i === currentPage));
+  }
+} else {
+  // Show first 2 pages
+  fragment.appendChild(createPageButton(1, 1, false, currentPage === 1));
+  fragment.appendChild(createPageButton(2, 2, false, currentPage === 2));
+
+  // Ellipsis button (click jumps +3 pages or to lastPage-1 if close)
+  const ellipsisNext = createPageButton("...", Math.min(currentPage + 3, lastPage - 1));
+  ellipsisNext.classList.add("ellipsis-btn");
+  fragment.appendChild(ellipsisNext);
+
+  // Show last page
+  fragment.appendChild(createPageButton(lastPage, lastPage, false, currentPage === lastPage));
+}
+
+// > and >>
+fragment.appendChild(createPageButton(">", Math.min(currentPage + 1, lastPage), currentPage === lastPage));
+fragment.appendChild(createPageButton(">>", lastPage, currentPage === lastPage));
+
+// Append
+paginationContainer.appendChild(fragment);
+
+// Hide default Zendesk pagination
+const defaultPagination = document.querySelector(".pagination");
+if (defaultPagination) defaultPagination.style.display = "none";
+});
+</script>

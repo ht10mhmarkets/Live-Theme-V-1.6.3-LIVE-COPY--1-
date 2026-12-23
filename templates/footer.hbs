@@ -1,0 +1,186 @@
+<button
+  type="button"
+  id="custom-zd-launcher"
+  class="custom-zd-launcher"
+  title="Chat with us"
+  aria-label="Chat with us"
+>
+  <svg width="36" height="36" viewBox="0 0 36 36" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.8466 24.2287L24.2314 29.6135V24.2287H18.8466ZM9.42312 8.07422C5.70568 8.07422 2.69209 11.0878 2.69209 14.8052C2.69209 18.5227 5.70568 21.5363 9.42312 21.5363H22.8852C26.6026 21.5363 29.6162 18.5227 29.6162 14.8052C29.6162 11.0878 26.6026 8.07422 22.8852 8.07422H9.42312Z" />
+  </svg>
+</button>
+
+<footer class="footer">
+  <div class="footer-inner">
+
+    <!-- ========= TOP NAV LINKS ========= -->
+   <div class="mh-footer-top">
+    <div class="footer-logo">
+      <a href="https://www.mhmarkets.com" style="cursor:pointer">
+        <img src="{{settings.logo}}" alt="{{t 'home_page' name=help_center.name}}" />
+      </a>
+      {{#if settings.show_brand_name}}
+        <span aria-hidden="true">{{help_center.name}}</span>
+      {{/if}}
+    </div>
+
+    <div class="mh-footer-right">
+      <ul class="mh-footer-nav">
+        <li>{{dc 'hc_footer-legal'}}</li>
+        <li>{{dc 'hc_footer-cookies'}}</li>
+        <li>{{dc 'hc_footer-privacy_policy'}}</li>
+        <li>{{dc 'hc_footer-impersonation_alert'}}</li>
+        <li>{{dc 'hc_footer-regulations'}}</li>
+        <li>{{dc 'hc_footer-user_terms'}}</li>
+      </ul>
+
+      <a
+        id="mh-footer-return-link"
+        href="https://mhmarkets.com/"
+        data-default-href="https://mhmarkets.com/"
+        data-zhcn-href="https://mhmarkets-asia.com"
+        target="_blank"
+        class="mh-footer-return-btn"
+      >
+        {{dc 'back_to_website'}}
+        <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="11" viewBox="0 0 14 11" fill="none">
+<path d="M0.741188 4.22766L0.475687 4.49316L0.210938 4.22766L0.475687 3.96216L0.741188 4.22766ZM13.1162 10.2277C13.1162 10.3271 13.0767 10.4225 13.0064 10.4928C12.936 10.5631 12.8406 10.6027 12.7412 10.6027C12.6417 10.6027 12.5463 10.5631 12.476 10.4928C12.4057 10.4225 12.3662 10.3271 12.3662 10.2277H13.1162ZM4.22569 8.24316L0.475687 4.49316L1.00669 3.96216L4.75669 7.71216L4.22569 8.24316ZM0.475687 3.96216L4.22569 0.212158L4.75669 0.743158L1.00669 4.49316L0.475687 3.96216ZM0.741188 3.85266H8.24119V4.60266H0.741188V3.85266ZM13.1162 8.72766V10.2277H12.3662V8.72766H13.1162ZM8.24119 3.85266C9.53412 3.85266 10.7741 4.36627 11.6883 5.28051C12.6026 6.19475 13.1162 7.43473 13.1162 8.72766H12.3662C12.3662 7.63364 11.9316 6.58443 11.158 5.81084C10.3844 5.03725 9.33521 4.60266 8.24119 4.60266V3.85266Z" fill="black"/>
+<path d="M0.475687 4.49316L0.741188 4.22766L0.475687 3.96216M0.475687 4.49316L0.210938 4.22766L0.475687 3.96216M0.475687 4.49316L4.22569 8.24316L4.75669 7.71216L1.00669 3.96216L0.475687 4.49316ZM0.475687 3.96216L4.22569 0.212158L4.75669 0.743158L1.00669 4.49316L0.475687 3.96216ZM13.1162 10.2277C13.1162 10.3271 13.0767 10.4225 13.0064 10.4928C12.936 10.5631 12.8406 10.6027 12.7412 10.6027C12.6417 10.6027 12.5463 10.5631 12.476 10.4928C12.4057 10.4225 12.3662 10.3271 12.3662 10.2277M13.1162 10.2277H12.3662M13.1162 10.2277V8.72766M12.3662 10.2277V8.72766M8.24119 3.85266H0.741188V4.60266H8.24119M8.24119 3.85266V4.60266M8.24119 3.85266C9.53412 3.85266 10.7741 4.36627 11.6883 5.28051C12.6026 6.19475 13.1162 7.43473 13.1162 8.72766M8.24119 4.60266C9.33521 4.60266 10.3844 5.03725 11.158 5.81084C11.9316 6.58443 12.3662 7.63364 12.3662 8.72766M13.1162 8.72766H12.3662" stroke="black" stroke-width="0.3"/>
+</svg></span>
+      </a>
+    </div>
+	</div>
+
+<script>
+  (function () {
+    function normalizeLocale(raw) {
+      return String(raw || "")
+        .trim()
+        .replace("_", "-")
+        .toLowerCase();
+    }
+
+    var link = document.getElementById("mh-footer-return-link");
+    if (!link) return;
+
+    var pathMatch = window.location.pathname.match(/^\/hc\/([^/]+)/i);
+    var pathLocale = pathMatch ? pathMatch[1] : "";
+    var htmlLocale =
+      document.documentElement && document.documentElement.lang
+        ? document.documentElement.lang
+        : "";
+
+    var locale = normalizeLocale(pathLocale || htmlLocale || "en-us");
+
+    if (locale === "zh-cn") {
+      link.setAttribute("href", link.getAttribute("data-zhcn-href") || "https://mhmarkets-asia.com");
+    } else {
+      link.setAttribute("href", link.getAttribute("data-default-href") || "https://mhmarkets.com/");
+    }
+
+    function isEnglishLocale(localeValue) {
+      return localeValue === "en" || localeValue.indexOf("en-") === 0;
+    }
+
+    if (isEnglishLocale(locale)) return;
+
+    window.addEventListener("DOMContentLoaded", function () {
+      fetch("/hc/en-us")
+        .then(function (response) {
+          if (!response.ok) throw new Error("Failed to load English footer");
+          return response.text();
+        })
+        .then(function (html) {
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(html, "text/html");
+
+          var sourceContent = doc.querySelector(".footer .mh-footer-content");
+          var sourceBottom = doc.querySelector(".footer .mh-footer-bottom");
+
+          var targetContent = document.querySelector(".footer .mh-footer-content");
+          var targetBottom = document.querySelector(".footer .mh-footer-bottom");
+
+          if (sourceContent && targetContent) targetContent.innerHTML = sourceContent.innerHTML;
+          if (sourceBottom && targetBottom) targetBottom.innerHTML = sourceBottom.innerHTML;
+        })
+        .catch(function (error) {
+          console.error("English footer sync failed:", error);
+        });
+    });
+  })();
+</script>
+
+
+    <!-- ========= MAIN TEXT CONTENT ========= -->
+    <div class="mh-footer-content">
+
+      <section>
+        <h4>{{dc 'hc_footer-disclaimer'}}</h4>
+        <p>
+          {{dc 'hc_footer-disclaimer_text'}}
+        </p>
+      </section>
+
+      <section>
+        <h4>{{dc 'hc_footer-risk_warning'}}</h4>
+        <p>
+          {{dc 'hc_footer-risk_warning_text'}}
+        </p>
+      </section>
+
+      <section>
+        <h4>{{dc 'hc_footer-regional_restrictions'}}</h4>
+        <p>
+          {{dc 'hc_footer-regional_restrictions_text'}}
+        </p>
+      </section>
+
+      <section>
+        <h4>{{dc 'hc_footer-regulatory_information'}}</h4>
+        <p>
+          	{{dc 'hc_footer-regulatory_information_text'}}
+        </p>
+      </section>
+    </div>
+    
+    <div class="footer-copyright">
+      <!-- ========= BOTTOM COPYRIGHT ========= -->
+      <div class="mh-footer-bottom">
+        © 2026 MH Markets. All rights reserved.
+      </div>
+
+      <!-- ========= SOCIAL ICONS ========= -->
+      <div class="mh-footer-social">
+        <a href="https://www.linkedin.com/company/mhmarkets"><img src="{{asset 'linkedin.svg'}}" alt="LinkedIn"></a>
+        <a href="https://www.facebook.com/mhmarkets.en"><img src="{{asset 'facebook.svg'}}" alt="Facebook"></a>
+        <a href="https://x.com/mhmarketsglobal"><img src="{{asset 'x.svg'}}" alt="X"></a>
+        <a href="https://www.instagram.com/mhmarkets.global/"><img src="{{asset 'instagram.svg'}}" alt="Instagram"></a>
+        <a href="https://www.youtube.com/@mhmarketsglobal"><img src="{{asset 'youtube.svg'}}" alt="YouTube"></a>
+      </div>
+    </div>
+   
+
+
+    <!--{{#link 'help_center'}}{{help_center.name}}{{/link}}
+
+    <div class="footer-language-selector">
+      {{#if alternative_locales}}
+        <div class="dropdown language-selector">
+          <button class="dropdown-toggle" aria-haspopup="true">
+            {{current_locale.name}}
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
+          </button>
+          <span class="dropdown-menu dropdown-menu-end" role="menu">
+            {{#each alternative_locales}}
+              <a href="{{url}}" dir="{{direction}}" rel="nofollow" role="menuitem">
+                {{name}}
+              </a>
+            {{/each}}
+          </span>
+        </div>
+      {{/if}}
+    </div>-->
+  </div>
+</footer>

@@ -1,0 +1,1104 @@
+<div class="container-divider"></div>
+
+<!--   <nav class="sub-nav">
+    {{breadcrumbs}}
+    <div class="search-container">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-icon" aria-hidden="true">
+        <circle cx="4.5" cy="4.5" r="4" fill="none" stroke="currentColor"/>
+        <path stroke="currentColor" stroke-linecap="round" d="M11 11L7.5 7.5"/>
+      </svg>
+      {{search scoped=settings.scoped_kb_search submit=false}}
+    </div>
+  </nav> -->
+<div class="container">
+  <nav class="custom-breadcrumbs" aria-label="Breadcrumb">
+    <ol itemscope itemtype="http://schema.org/BreadcrumbList" class="cb-list">
+      <!-- Home -->
+      <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" class="cb-item">
+        <a itemprop="item" href="{{help_center.url}}">
+          <span itemprop="name">{{dc 'hc-home'}}</span>
+        </a>
+        <meta itemprop="position" content="1" />
+      </li>
+
+      <!-- Category: v3 path_steps (Home → category → article; section omitted on purpose) -->
+      <li id="breadcrumb-category" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"
+        class="cb-item" data-article-id="{{article.id}}">
+        {{#each path_steps}}
+          {{#contains url "/categories/"}}
+            <a itemprop="item" href="{{url}}" target="{{target}}">
+              <span itemprop="name">{{name}}</span>
+            </a>
+          {{/contains}}
+        {{/each}}
+        <meta itemprop="position" content="2" />
+      </li>
+
+      <!-- Section -->
+      <!--           <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" class="cb-item cb-current" aria-current="page">
+            <span itemprop="name">{{section.name}}</span>
+            <meta itemprop="position" content="3" />
+          </li> -->
+
+      <!-- Article -->
+      <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" class="cb-item cb-current"
+        aria-current="page">
+        <span itemprop="name">{{article.title}}</span>
+        <meta itemprop="position" content="3" />
+      </li>
+    </ol>
+  </nav>
+</div>
+
+<section id="main-content" class="section search-results-hero article-hero">
+  <div class="hero-inner">
+    <div class="custom-search-container-search-results" id="article-custom-search">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" focusable="false"
+        class="search-icon" aria-hidden="true">
+        <path d="M17.4995 17.5L13.8828 13.8833" stroke="#71717A" stroke-width="1.66667" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path
+          d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z"
+          stroke="#71717A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <input type="text" id="custom-search" placeholder="{{dc 'hc-search_bar_text'}}" autocomplete="on" />
+      <button type="button" class="clear-btn" id="clear-search">✕</button>
+      <button type="button" class="search-btn-search-results">{{dc 'hc-search_button'}}</button>
+      <ul id="search-suggestions" data-no-results="{{dc 'hc-no_result_search'}}"
+        data-results-title="{{dc 'hc-search_results'}}" data-loading-content="{{dc 'hc-loading_content'}}"></ul>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="article-container" id="article-container">
+    <!--     <aside class="article-sidebar" aria-labelledby="section-articles-title">
+      {{#if settings.show_articles_in_section}}
+        <div class="collapsible-sidebar">
+          <button type="button" class="collapsible-sidebar-toggle" aria-labelledby="section-articles-title" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon">
+              <path stroke="currentColor" stroke-linecap="round" d="M3 9l6-6m0 6L3 3"/>
+            </svg>
+          </button>
+          <span id="section-articles-title" class="collapsible-sidebar-title sidenav-title">
+            {{t 'articles_in_section'}}
+          </span>
+          <div class="collapsible-sidebar-body">
+            <ul>
+              {{#each section.articles}}
+                <li>
+                  <a href="{{url}}" class="sidenav-item {{#is id ../article.id}}current-article{{/is}}">{{title}}</a>
+                </li>
+              {{/each}}
+            </ul>
+            {{#if section.more_articles}}
+              <a href="{{section.url}}" class="article-sidebar-item">{{t 'see_more'}}</a>
+            {{/if}}
+          </div>
+        </div>
+      {{/if}}
+    </aside> -->
+
+    <div class="mobile-article-controls">
+      <button type="button" id="back-button" class="mobile-only back-btn" aria-label="Go back">
+        <img src="{{asset 'back-icon.svg'}}" alt="Back" class="back-icon">
+        Back
+      </button>
+      <button type="button" id="toc-toggle" class="mobile-only category-toggle-btn toc-toggle" aria-expanded="false">
+        <span class="btn-label">{{dc 'hc-in_this_article'}}</span>
+      </button>
+    </div>
+
+    <aside class="article-sidebar" aria-labelledby="section-articles-title" id="article-page-aside">
+      <!-- Table of Contents will be injected here only if there are H2s -->
+      <div id="toc-section" class="toc-section">
+        <ul id="toc-list" class="article-toc"></ul>
+      </div>
+
+      <div class="article-relatives">
+        <!--         {{#if settings.show_recently_viewed_articles}}
+          {{recent_articles}}
+        {{/if}} -->
+        {{#if settings.show_related_articles}}
+        {{related_articles}}
+        {{/if}}
+      </div>
+    </aside>
+
+
+    <article id="main-content" class="article">
+      <header class="article-header">
+        <h1 title="{{article.title}}" class="article-title">
+          {{article.title}}
+          <!--           {{#if article.internal}}
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" viewBox="0 0 16 16" class="icon-lock" title="{{t 'internal'}}">
+              <rect width="12" height="9" x="2" y="7" fill="currentColor" rx="1" ry="1"/>
+              <path fill="none" stroke="currentColor" d="M4.5 7.5V4a3.5 3.5 0 017 0v3.5"/>
+            </svg>
+          {{/if}} -->
+        </h1>
+
+        <div class="article-author">
+          <!--           {{#if settings.show_article_author}}
+            <div class="avatar article-avatar">
+              {{#if article.author.agent}}
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="icon-agent" aria-label="{{t 'team_member' name=article.author.name}}">
+                  <path fill="currentColor" d="M6 0C2.7 0 0 2.7 0 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm2.3 7H3.7c-.3 0-.4-.3-.3-.5C3.9 7.6 4.9 7 6 7s2.1.6 2.6 1.5c.1.2 0 .5-.3.5z"/>
+                </svg>
+              {{/if}}
+              <img src="{{article.author.avatar_url}}" alt="" class="user-avatar"/>
+            </div>
+          {{/if}} -->
+          <div class="article-meta">
+            <!--             {{#if settings.show_article_author}}
+              {{#link 'user_profile' id=article.author.id}}
+                {{article.author.name}}
+              {{/link}}
+            {{/if}} -->
+
+            <div class="meta-group">
+              <div style="display:flex;align-items:center;justify-content:center;">
+                <img src="{{asset 'updated-icon.png'}}" alt="Updated"
+                  style="width:16px;height:16px;display:inline-block;">
+              </div>
+              <span class="meta-data">{{t 'updated'}}</span>
+              <span class="meta-data">{{date article.updated_at timeago=true}}</span>
+              <span class="meta-data" id="readtime-{{article.id}}">...</span>
+            </div>
+          </div>
+        </div>
+
+        <!--         {{#if settings.show_follow_article}}
+          <div class="article-subscribe">{{subscribe}}</div>
+        {{/if}} -->
+      </header>
+
+      <section class="article-info">
+        <div class="article-content">
+          <div class="article-body">{{article.body}}</div>
+
+          {{#if (compare article.content_tags.length ">" 0)}}
+          <section class="content-tags">
+            <p>{{t 'content_tags_label'}}</p>
+            <ul class="content-tag-list">
+              {{#each article.content_tags}}
+              <li class="content-tag-item" data-content-tag-id="{{id}}">
+                {{#link "search_result" content_tag_id=id}}
+                {{name}}
+                {{/link}}
+              </li>
+              {{/each}}
+            </ul>
+          </section>
+          {{/if}}
+
+          {{#if attachments}}
+          <div class="article-attachments">
+            <ul class="attachments">
+              {{#each attachments}}
+              <li class="attachment-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16"
+                  class="attachment-icon">
+                  <path fill="none" stroke="currentColor" stroke-linecap="round"
+                    d="M9.5 4v7.7c0 .8-.7 1.5-1.5 1.5s-1.5-.7-1.5-1.5V3C6.5 1.6 7.6.5 9 .5s2.5 1.1 2.5 2.5v9c0 1.9-1.6 3.5-3.5 3.5S4.5 13.9 4.5 12V4" />
+                </svg>
+                <a href="{{url}}" target="_blank">{{name}}</a>
+                <div class="attachment-meta meta-group">
+                  <span class="attachment-meta-item meta-data">{{size}}</span>
+                  <a href="{{url}}" target="_blank" class="attachment-meta-item meta-data">{{t 'download'}}</a>
+                </div>
+              </li>
+              {{/each}}
+            </ul>
+          </div>
+          {{/if}}
+        </div>
+      </section>
+
+      <footer>
+        <!--         <div class="article-footer">
+          {{#if settings.show_article_sharing}}
+            <div class="article-share">{{share}}</div>
+          {{/if}}
+          {{#if settings.show_article_comments}}
+            {{#if comments}}
+              <a href="#article-comments" class="article-comment-count">
+                <svg role="img" aria-labelledby="article-comments-title article-comments-desc" xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="article-comment-count-icon">
+                  <title id="article-comments-title">{{t 'go_to_comments'}}</title>
+                  <desc id="article-comments-desc">{{t 'comments_count' count=article.comment_count}}</desc>
+                  <path fill="none" stroke="currentColor" d="M1 .5h10c.3 0 .5.2.5.5v7c0 .3-.2.5-.5.5H6l-2.6 2.6c-.3.3-.9.1-.9-.4V8.5H1C.7 8.5.5 8.3.5 8V1C.5.7.7.5 1 .5z"/>
+                </svg>
+                <span aria-hidden="true">{{article.comment_count}}</span>
+              </a>
+            {{/if}}
+          {{/if}}
+        </div> -->
+        {{#with article}}
+        <div class="article-votes" id="article-votes">
+          <div class="votes-section" id="votes-section">
+            <span class="article-votes-question" id="article-votes-label">
+              {{dc 'hc_article_feedback-was_this_article_helpful'}}
+            </span>
+            <div class="article-votes-controls" role="group" aria-labelledby="article-votes-label">
+              {{vote 'up' class='button article-vote article-vote-up' selected_class="button-primary" data-vote='yes'}}
+              {{vote 'down' class='button article-vote article-vote-down' selected_class="button-primary"
+              data-vote='no'}}
+            </div>
+            <small class="article-votes-count">{{vote 'label' class='article-vote-label'}}</small>
+          </div>
+          <!-- Content shown after YES -->
+          <div id="article-vote-yes-content" hidden>
+            <h3 class="feedback-yes-title">{{dc 'hc_article_feedback-thank_you_for_your_feedback'}}</h3>
+            <div class="feedback-yes-desc">
+              {{dc 'hc_article_feedback-we_use_feedback_to_improve'}}</div>
+            <div class="submit-request-article-yes">
+              <span style="color: #71717A;">{{dc 'hc_article_feedback-have_more_questions'}}</span>
+              <a href="https://mhmarkets.zendesk.com/hc/en-gb/requests/new?ticket_form_id=9053576140943" role="menuitem"
+                class="submit-a-request-article">
+                {{dc 'submit_a_request'}}
+              </a>
+            </div>
+          </div>
+          <!-- NO feedback form -->
+          <div class="article-vote-no-wrapper" id="article-vote-no-content" hidden>
+            <form class="article-vote-no-form" id="article-feedback-form">
+              <h4 class="feedback-no-title">{{dc 'hc_article_feedback-feedback_follow_up_question'}}</h4>
+
+              <input type="hidden" name="subject" id="feedback-subject" value="Article feedback: {{title}}">
+              <input type="hidden" name="url" id="feedback-url"
+                value="https://mhmarkets.zendesk.com{{../help_center.url}}/articles/{{id}}">
+              <input type="hidden" name="articleName" id="article-name" value="{{title}}">
+              <input type="hidden" name="sectionId" id="article-section-id" value="{{../section.id}}">
+              <input type="hidden" name="categoryId" id="article-category-id" value="">
+              <input type="hidden" name="articleLanguage" id="article-language" value="{{locale}}">
+
+
+              <select id="article-issue" name="reason" class="article-issue-dropdown" required>
+                <option value="" disabled selected>{{dc 'hc_article_feedback-select_an_issue'}}</option>
+                <option value="incorrect_or_missing_information">{{dc
+                  'hc_article_feedback-incorrect_or_missing_information'}}</option>
+                <option value="hard_to_understand">{{dc 'hc_article_feedback-hard_to_understand'}}</option>
+                <option value="there_are_typos_or_broken_links">{{dc
+                  'hc_article_feedback-there_are_typos_or_broken_links'}}</option>
+                <option value="worked_differently">{{dc 'hc_article_feedback-worked_differently'}}</option>
+              </select>
+
+              <textarea id="article-feedback-text" name="description"
+                placeholder="{{dc 'hc_article_feedback-please_teel_us_more'}}" required
+                class="article-issue-dropdown"></textarea>
+
+              <button type="submit" class="article-feedback-button">
+                {{dc 'hc_article_feedback-submit_article_feedback'}}
+              </button>
+
+              <div class="submit-request-article">
+                <span>{{dc 'hc_article_feedback-have_more_questions'}}</span>
+                <a href="https://mhmarkets.zendesk.com/hc/en-gb/requests/new?ticket_form_id=9053576140943"
+                  role="menuitem" class="submit-a-request-article">
+                  {{dc 'submit_a_request'}}
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!--             <div id="feedback-success" class="hide">
+            	<p>We use your article feedback to improve our help content—thank you!</p>
+        		</div> -->
+        </div>
+        {{/with}}
+
+        <!--         <div class="article-more-questions">
+          {{request_callout}}
+        </div>
+        <div class="article-return-to-top">
+          <a href="#article-container">
+            {{t 'return_to_top'}}
+            <svg xmlns="http://www.w3.org/2000/svg" class="article-return-to-top-icon" width="20" height="20" focusable="false" viewBox="0 0 12 12" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
+          </a>
+        </div> -->
+      </footer>
+
+      <!--       <div class="article-relatives">
+        {{#if settings.show_recently_viewed_articles}}
+          {{recent_articles}}
+        {{/if}}
+        {{#if settings.show_related_articles}}
+          {{related_articles}}
+        {{/if}}
+      </div> -->
+      <!--       {{#if settings.show_article_comments}}
+        <div class="article-comments" id="article-comments">
+          <section class="comments">
+            <header class="comment-overview">
+              <h2 class="comment-heading">
+                {{t 'comments'}}
+              </h2>
+              <p class="comment-callout">{{t 'comments_count' count=article.comment_count}}</p>
+              {{#if comments}}
+                <div class="dropdown comment-sorter">
+                  <button class="dropdown-toggle" aria-haspopup="true">
+                    {{t 'sort_by'}}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon">
+                      <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+                    </svg>
+                  </button>
+                  <span class="dropdown-menu" role="menu">
+                    {{#each comment_sorters}}
+                      <a aria-checked="{{selected}}" href="{{url}}" role="menuitemradio">{{name}}</a>
+                    {{/each}}
+                  </span>
+                </div>
+              {{/if}}
+            </header>
+
+            <ul id="comments" class="comment-list">
+              {{#each comments}}
+                <li id="{{anchor}}" class="comment">
+                  <div class="comment-wrapper">
+                    <div class="comment-info">
+                      <div class="comment-author">
+                        <div class="avatar comment-avatar">
+                          {{#if author.agent}}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="icon-agent" aria-label="{{t 'team_member' name=author.name}}">
+                              <path fill="currentColor" d="M6 0C2.7 0 0 2.7 0 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm2.3 7H3.7c-.3 0-.4-.3-.3-.5C3.9 7.6 4.9 7 6 7s2.1.6 2.6 1.5c.1.2 0 .5-.3.5z"/>
+                            </svg>
+                          {{/if}}
+                          <img src="{{author.avatar_url}}" alt="" class="user-avatar"/>
+                        </div>
+                        <div class="comment-meta">
+                          <span title="{{author.name}}" id="{{anchor}}-author">
+                            {{#link 'user_profile' id=author.id}}
+                              {{author.name}}
+                            {{/link}}
+                          </span>
+
+                          <ul aria-label="{{t 'badges'}}" class="community-badge-titles">
+                            {{#each (filter author.badges on="category_slug" equals="titles")}}
+                              <li class="community-badge community-badge-title" title="{{description}}" aria-label="{{name}}">
+                                {{name}}
+                              </li>
+                            {{/each}}
+                          </ul>
+
+                          <div class="meta-group meta-group-opposite">
+                            {{#if editor}}
+                              <span class="meta-data">{{date edited_at timeago=true}}</span>
+                              <span class="meta-data">{{t 'edited'}}</span>
+                            {{else}}
+                              <span class="meta-data">{{date created_at timeago=true}}</span>
+                            {{/if}}
+                          </div>
+
+                          <ul aria-label="{{t 'badges'}}" class="community-badge-achievements">
+                            {{#each (slice (filter author.badges on="category_slug" equals="achievements") 0 4)}}
+                              <li class="community-badge community-badge-achievement">
+                                <img src="{{icon_url}}" alt="{{name}}" title="{{name}} | {{description}}" />
+                              </li>
+                            {{/each}}
+
+                            {{#if (compare (calc author.badges.length "-" 4) ">" 0)}}
+                              <li class="community-badge community-badge-achievement">
+                                <a href="{{page_path "user_profile" id=author.id filter_by="badges"}}" class="community-badge-achievements-rest"  aria-label="{{t 'more_awards_to' count=(calc author.badges.length "-" 4) name=author.name}}">
+                                  {{t 'plus_more' count=(calc author.badges.length "-" 4)}}
+                                </a>
+                              </li>
+                            {{/if}}
+                          </ul>
+                        </div>
+                        <div class="comment-labels">
+                          {{#with ticket}}
+                            <a href="{{url}}" target="_zendesk_lotus" class="status-label escalation-badge">
+                              {{t 'request'}}{{id}}
+                            </a>
+                          {{/with}}
+                          {{#if pending}}
+                            <span class="comment-pending status-label status-label-pending-moderation">{{t 'pending_approval'}}</span>
+                          {{/if}}
+                        </div>
+                      </div>
+
+                      <section class="comment-body" id="{{anchor}}-body">{{body}}</section>
+                    </div>
+
+                    <div class="comment-actions-container">
+                      <div class="comment-vote vote" role="group">
+                        {{#vote 'up' role='radio' class='vote-up' selected_class='vote-voted' aria-describedby=(concat anchor "-author " anchor "-body")}}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16">
+                          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 6.5l3.6 3.6c.2.2.5.2.7 0L12 6.5"/>
+                        </svg>
+                        {{/vote}}
+                        {{vote 'sum' class='vote-sum'}}
+                        {{#vote 'down' role='radio' class='vote-down' selected_class='vote-voted' aria-describedby=(concat anchor "-author " anchor "-body")}}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16">
+                          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 6.5l3.6 3.6c.2.2.5.2.7 0L12 6.5"/>
+                        </svg>
+                        {{/vote}}
+                      </div>
+                      <div class="comment-actions actions">
+                        {{#actions}}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16">
+                         <path fill="none" stroke="currentColor" d="M13.17 3.07l-1.64.71c-.48-.4-1.03-.72-1.63-.94l-.22-1.79a.511.511 0 00-.4-.44C8.86.54 8.44.5 8 .5c-.44 0-.86.04-1.28.11-.22.04-.38.22-.4.44l-.21 1.79c-.6.22-1.15.54-1.63.94l-1.65-.71a.491.491 0 00-.58.13c-.55.65-.99 1.4-1.29 2.21-.08.21 0 .44.18.58l1.45 1.08a4.91 4.91 0 000 1.87l-1.45 1.08c-.18.13-.25.37-.18.58.3.81.74 1.55 1.28 2.2.14.17.38.22.58.13l1.65-.71c.48.4 1.03.72 1.63.94l.21 1.79c.03.22.19.4.4.44.43.07.85.11 1.29.11.44 0 .86-.04 1.28-.11.22-.04.38-.22.4-.44l.21-1.79c.6-.22 1.15-.54 1.63-.94l1.65.71c.2.09.44.04.58-.13.54-.65.98-1.39 1.28-2.2.08-.21 0-.44-.18-.57L13.4 8.95c.07-.32.1-.63.1-.95s-.03-.63-.09-.94l1.45-1.08c.18-.13.25-.37.18-.58-.3-.81-.74-1.55-1.28-2.2a.51.51 0 00-.59-.13z"/>
+                         <circle cx="8" cy="8" r="2.5" fill="none" stroke="currentColor"/>
+                        </svg>
+                        {{/actions}}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              {{/each}}
+            </ul>
+
+            {{pagination}}
+
+            {{#form 'comment' class='comment-form'}}
+              <div class="avatar comment-avatar">
+                {{user_avatar class='user-avatar'}}
+              </div>
+              <div class="comment-container">
+                {{wysiwyg 'body'}}
+                <div class="comment-form-controls">
+                  {{input type='submit' class="button button-large"}}
+                </div>
+              </div>
+            {{/form}}
+
+            <p class="comment-callout">{{comment_callout}}</p>
+          </section>
+        </div>
+      {{/if}} -->
+    </article>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+      function normalizeLocale(raw) {
+        return String(raw || "").trim().replace("_", "-").toLowerCase();
+      }
+
+     
+      var RTL_BLOCK = "DIV,P,SECTION,ARTICLE,MAIN,ASIDE,FIGURE,TABLE,THEAD,TBODY,TFOOT,TR,TD,TH,UL,OL,LI,H1,H2,H3,H4,H5,H6,BLOCKQUOTE";
+      var RTL_BLOCK_SET = new Set(RTL_BLOCK.split(","));
+
+      function isArabicLocale(locale) {
+        if (!locale) return false;
+        var l = normalizeLocale(locale);
+        return l === "ar" || l.indexOf("ar-") === 0;
+      }
+
+      
+      function fixNestedLtrInArabic(root) {
+        if (!root || !root.querySelectorAll) return;
+        var nodes = root.querySelectorAll('[dir="ltr"]');
+        for (var i = 0; i < nodes.length; i++) {
+          var node = nodes[i];
+          if (node.closest("pre, code, kbd, samp")) continue;
+          if (RTL_BLOCK_SET.has(node.tagName)) node.setAttribute("dir", "rtl");
+        }
+      }
+
+     
+      function debounceRaf(fn) {
+        var scheduled = false;
+        return function () {
+          if (scheduled) return;
+          scheduled = true;
+          requestAnimationFrame(function () {
+            scheduled = false;
+            fn();
+          });
+        };
+      }
+
+   
+      function syncArticleBodyDir(locale) {
+        var el = document.querySelector(".article-body");
+        if (!el) return;
+
+        if (!isArabicLocale(locale)) {
+          if (el._arObserver) {
+            el._arObserver.disconnect();
+            el._arObserver = null;
+          }
+          el.removeAttribute("dir");
+          return;
+        }
+
+        el.setAttribute("dir", "rtl");
+        fixNestedLtrInArabic(el);
+        requestAnimationFrame(function () { fixNestedLtrInArabic(el); });
+
+        if (el._arObserver) return;
+        var runFix = debounceRaf(function () { fixNestedLtrInArabic(el); });
+        el._arObserver = new MutationObserver(runFix);
+        el._arObserver.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["dir"] });
+      }
+
+      (function () {
+        var lang = (document.documentElement && document.documentElement.lang) ? document.documentElement.lang : "";
+        var m = window.location.pathname.match(/^\/hc\/([^/]+)/i);
+        var path = m ? normalizeLocale(m[1]) : "";
+        syncArticleBodyDir(path || lang || "en-us");
+      })();
+
+      function getPathLocale() {
+        const m = window.location.pathname.match(/^\/hc\/([^/]+)/i);
+        return m ? normalizeLocale(m[1]) : "";
+      }
+
+   
+      function getContentLocale() {
+        const htmlLang =
+          document.documentElement && document.documentElement.lang
+            ? document.documentElement.lang
+            : "";
+        const l = normalizeLocale(getPathLocale() || htmlLang || "en-us");
+        if (l === "zh-cn") return "zh-cn";
+        if (l === "en" || l.indexOf("en-") === 0) return "en-us";
+        return l;
+      }
+
+      function withLocaleParam(url, locale) {
+        const loc = normalizeLocale(locale || getContentLocale());
+        const sep = url.indexOf("?") > -1 ? "&" : "?";
+        return url + sep + "locale=" + encodeURIComponent(loc);
+      }
+
+      function getMinReadLabel() {
+        const minReadLabelRaw = "{{dc 'hc_article_feedback-min_read'}}";
+        return String(minReadLabelRaw || "")
+          .trim()
+          .replace(/\bmin\.\s*/gi, "min ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function calcReadMinutes(bodyHtml, locale) {
+        const text = String(bodyHtml || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+        const l = String(locale || "").toLowerCase();
+        const isZhCn = l === "zh-cn";
+        const isThaiLocale = l === "th" || l.indexOf("th-") === 0;
+
+        if (isThaiLocale && typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
+          const segmenter = new Intl.Segmenter("th", { granularity: "word" });
+          let wordCount = 0;
+          for (const segment of segmenter.segment(text)) {
+            if (segment.isWordLike) wordCount += 1;
+          }
+          if (wordCount > 0) return Math.max(1, Math.ceil(wordCount / 120));
+        }
+        if (isThaiLocale) {
+          const thaiMatches = text.match(/[\u0E00-\u0E7F]/g);
+          const thaiChars = thaiMatches ? thaiMatches.length : 0;
+          if (thaiChars > 0) return Math.max(1, Math.ceil(thaiChars / 500));
+        }
+        const isCjkLocale = isZhCn || l === "zh-tw" || l.indexOf("zh-") === 0;
+        if (isCjkLocale) {
+          const cjkMatches = text.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/g);
+          const cjkChars = cjkMatches ? cjkMatches.length : 0;
+          if (cjkChars > 0) return Math.max(1, Math.ceil(cjkChars / 300));
+          return 1;
+        }
+        const words = text ? text.split(/\s+/).length : 0;
+        return Math.max(1, Math.ceil(words / 120));
+      }
+
+      function applyReadTime(timeEl, bodyHtml, locale) {
+        if (!timeEl) return;
+        const minReadLabel = getMinReadLabel();
+        const minutes = calcReadMinutes(bodyHtml, locale);
+        timeEl.textContent = `${minutes} ${minReadLabel || "min read"}`;
+      }
+
+      function initArticleImagesAndToc() {
+        const tocSection = document.getElementById("toc-section");
+        const tocList = document.getElementById("toc-list");
+        const articleBody = document.querySelector(".article-body");
+        const articleTitle = document.querySelector(".article-title");
+        const timeEl = document.querySelector("[id^='readtime-']");
+
+        if (timeEl && articleBody) {
+          applyReadTime(timeEl, articleBody.innerHTML, getContentLocale());
+        }
+
+        if (articleBody) {
+          articleBody.querySelectorAll("img").forEach(img => {
+            img.style.cursor = "zoom-in";
+
+            img.addEventListener("click", () => {
+              const overlay = document.createElement("div");
+              overlay.className = "article-image-overlay";
+
+              const wrapper = document.createElement("div");
+              wrapper.className = "article-image-wrapper";
+
+              const zoomedImg = document.createElement("img");
+              zoomedImg.src = img.src;
+              zoomedImg.alt = img.alt || "";
+
+              const closeBtn = document.createElement("button");
+              closeBtn.className = "article-image-close";
+              closeBtn.innerHTML = `
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none">
+<path d="M18 6L6 18M6 6L18 18"
+                stroke="#717680"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+</svg>
+      `;
+
+              function closeOverlay() {
+                document.body.removeChild(overlay);
+                document.body.style.overflow = "";
+              }
+
+              closeBtn.addEventListener("click", closeOverlay);
+              overlay.addEventListener("click", e => {
+                if (e.target === overlay) closeOverlay();
+              });
+
+              wrapper.appendChild(zoomedImg);
+              wrapper.appendChild(closeBtn);
+              overlay.appendChild(wrapper);
+              document.body.appendChild(overlay);
+              document.body.style.overflow = "hidden";
+            });
+          });
+        }
+
+        if (!tocSection || !tocList || !articleBody || !articleTitle) return;
+
+        function cleanHeadingText(text) {
+          return text
+            .replace(/\u00A0/g, " ")   // replace &nbsp;
+            .replace(/\s+/g, " ")     // normalize spaces
+            .trim();
+        }
+
+        const headings = Array.from(articleBody.querySelectorAll("h2, h3"));
+
+        if (headings.length === 0) {
+          tocSection.style.display = "none";
+          return;
+        }
+
+        tocSection.style.display = "block";
+        tocList.innerHTML = "";
+
+        // ---------- TOC Heading ----------
+        if (!tocSection.querySelector(".toc-heading")) {
+          const h = document.createElement("h2");
+          h.className = "toc-heading";
+          h.textContent = "{{dc 'hc-in_this_article'}}";
+          tocSection.insertBefore(h, tocList);
+        }
+
+        // ---------- Article title ----------
+        if (!articleTitle.id) articleTitle.id = "article-title";
+
+        const titleLi = document.createElement("li");
+        titleLi.classList.add("active-toc");
+        titleLi.dataset.target = "article-title";
+        titleLi.innerHTML = `<a href="#article-title">
+  ${cleanHeadingText(articleTitle.textContent)}
+</a>`;
+        tocList.appendChild(titleLi);
+
+        // ---------- Build TOC items ----------
+        const tocMap = [];
+
+        headings.forEach((heading, i) => {
+          if (!heading.id) heading.id = `toc-${heading.tagName.toLowerCase()}-${i}`;
+
+          const li = document.createElement("li");
+          li.classList.add(`toc-${heading.tagName.toLowerCase()}`);
+          li.dataset.target = heading.id;
+          li.innerHTML = `<a href="#${heading.id}">
+  ${cleanHeadingText(heading.textContent)}
+</a>`;
+
+          tocList.appendChild(li);
+          tocMap.push({ heading, li });
+        });
+
+        const tocItems = Array.from(tocList.querySelectorAll("li"));
+        let isClickScrolling = false;
+
+        // ---------- CLICK HANDLER ----------
+        tocItems.forEach(li => {
+          li.addEventListener("click", e => {
+            e.preventDefault();
+            isClickScrolling = true;
+
+            tocItems.forEach(i => i.classList.remove("active-toc"));
+            li.classList.add("active-toc");
+
+            const target = document.getElementById(li.dataset.target);
+            if (target) {
+              window.scrollTo({
+                top: target.getBoundingClientRect().top + window.scrollY - 80,
+                behavior: "smooth"
+              });
+            }
+
+            setTimeout(() => {
+              isClickScrolling = false;
+            }, 600);
+          });
+        });
+
+        // ---------- SCROLL SPY ----------
+        const observer = new IntersectionObserver(entries => {
+          if (isClickScrolling) return;
+
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            // Article title
+            if (entry.target === articleTitle) {
+              tocItems.forEach(i => i.classList.remove("active-toc"));
+              if (tocItems[0]) tocItems[0].classList.add("active-toc");
+              return;
+            }
+
+            const match = tocMap.find(t => t.heading === entry.target);
+            if (!match) return;
+
+            tocItems.forEach(i => i.classList.remove("active-toc"));
+            match.li.classList.add("active-toc");
+          });
+        }, {
+          rootMargin: "-120px 0px -65% 0px",
+          threshold: 0
+        });
+
+        observer.observe(articleTitle);
+        tocMap.forEach(({ heading }) => observer.observe(heading));
+      }
+
+      function fillCategoryIdFromBreadcrumb(catEl, categoryIdInput) {
+        if (!catEl || !categoryIdInput || categoryIdInput.value) return;
+        const link = catEl.querySelector("a[href]");
+        if (!link) return;
+        const match = String(link.getAttribute("href") || "").match(/\/categories\/(\d+)/i);
+        if (match) categoryIdInput.value = match[1];
+      }
+
+      async function applySourceLocaleReadTime(article, articleId) {
+        const timeEl = document.getElementById(`readtime-${article.id}`);
+        if (!timeEl || !article) return;
+
+        let bodyForReadTime = article.body;
+        let localeForReadTime = article.locale || getContentLocale();
+        const srcLocale = String(article.source_locale || article.locale || "").toLowerCase();
+
+        if (srcLocale && srcLocale !== String(article.locale || "").toLowerCase()) {
+          try {
+            const srcRes = await fetch(withLocaleParam(`/api/v2/help_center/articles/${articleId}.json`, article.source_locale));
+            const srcData = await srcRes.json();
+            if (srcData && srcData.article && srcData.article.body) {
+              bodyForReadTime = srcData.article.body;
+              localeForReadTime = article.source_locale;
+            }
+          } catch (srcErr) {
+            console.error("Article source-locale read time fallback:", srcErr);
+          }
+        }
+
+        applyReadTime(timeEl, bodyForReadTime, localeForReadTime);
+      }
+
+      async function initArticleBreadcrumbAndMeta() {
+        const catEl = document.getElementById("breadcrumb-category");
+        const sectionIdInput = document.getElementById("article-section-id");
+        const categoryIdInput = document.getElementById("article-category-id");
+        const languageInput = document.getElementById("article-language");
+        const hasServerCategoryLink = !!(catEl && catEl.querySelector("a[href*='/categories/']"));
+
+        fillCategoryIdFromBreadcrumb(catEl, categoryIdInput);
+
+        const articleId = catEl && catEl.getAttribute("data-article-id");
+        if (!articleId) return;
+
+        try {
+          const articleRes = await fetch(withLocaleParam(`/api/v2/help_center/articles/${articleId}.json`));
+          if (!articleRes.ok) {
+            throw new Error("Article fetch failed: HTTP " + articleRes.status);
+          }
+          const articlePayload = await articleRes.json();
+          const article = articlePayload && articlePayload.article;
+          if (!article) {
+            throw new Error("Article fetch returned no article");
+          }
+
+          if (languageInput && article.locale) languageInput.value = article.locale;
+          syncArticleBodyDir(article.locale);
+          await applySourceLocaleReadTime(article, articleId);
+
+          if (hasServerCategoryLink) {
+            if (sectionIdInput && article.section_id && !sectionIdInput.value) {
+              sectionIdInput.value = article.section_id;
+            }
+            fillCategoryIdFromBreadcrumb(catEl, categoryIdInput);
+            return;
+          }
+
+          // Fallback only when path_steps did not render a category link.
+          const sectionRes = await fetch(withLocaleParam(`/api/v2/help_center/sections/${article.section_id}.json`, article.locale));
+          if (!sectionRes.ok) {
+            throw new Error("Section fetch failed: HTTP " + sectionRes.status);
+          }
+          const section = (await sectionRes.json()).section;
+          if (!section) {
+            throw new Error("Section fetch returned no section");
+          }
+
+          const categoryRes = await fetch(withLocaleParam(`/api/v2/help_center/categories/${section.category_id}.json`, article.locale));
+          if (!categoryRes.ok) {
+            throw new Error("Category fetch failed: HTTP " + categoryRes.status);
+          }
+          const category = (await categoryRes.json()).category;
+          if (!category) {
+            throw new Error("Category fetch returned no category");
+          }
+
+          if (catEl) {
+            catEl.innerHTML = `
+      <a itemprop="item" href="${category.html_url}">
+        <span itemprop="name">${category.name}</span>
+      </a>
+      <meta itemprop="position" content="2" />
+    `;
+          }
+
+          if (sectionIdInput) sectionIdInput.value = section.id;
+          if (categoryIdInput) categoryIdInput.value = category.id;
+        } catch (err) {
+          console.error("Article breadcrumb/meta failed:", err);
+        }
+      }
+
+      initArticleImagesAndToc();
+      initArticleBreadcrumbAndMeta();
+  });
+
+
+  // --- Voting functionality stays unchanged ---
+  function applyVoteState() {
+    const votesContainer = document.getElementById('votes-section');
+    const yesContent = document.getElementById('article-vote-yes-content');
+    const noForm = document.getElementById('article-vote-no-content');
+    const yesBtn = document.querySelector('.article-vote-up');
+    const noBtn = document.querySelector('.article-vote-down');
+
+    if (!yesBtn || !noBtn || !votesContainer || !yesContent || !noForm) return;
+    const votedYes = yesBtn.classList.contains('button-primary');
+    const votedNo = noBtn.classList.contains('button-primary');
+    if (votedYes) {
+      votesContainer.style.display = 'none';
+      yesContent.hidden = false;
+      noForm.hidden = true;
+      return;
+    }
+    if (votedNo) {
+      votesContainer.style.display = '';
+      yesContent.hidden = true;
+      noForm.hidden = false;
+      return;
+    }
+    votesContainer.style.display = '';
+    yesContent.hidden = true;
+    noForm.hidden = true;
+  }
+  document.addEventListener('click', function (event) {
+    const yesBtn = event.target.closest('.article-vote-up');
+    const noBtn = event.target.closest('.article-vote-down');
+    if (yesBtn || noBtn) {
+      setTimeout(applyVoteState, 0);
+    }
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    const votesContainer = document.getElementById('votes-section');
+    if (!votesContainer) return;
+    applyVoteState();
+    const observer = new MutationObserver(function () {
+      applyVoteState();
+    });
+    observer.observe(votesContainer, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  });
+
+  //article feedback api call 
+  document.onreadystatechange = () => {
+    if (document.readyState === "complete") {
+      const voteButtonUp = document.querySelector(".article-vote-up");
+      const voteButtonDown = document.querySelector(".article-vote-down");
+      const successMessage = document.querySelector("#feedback-success");
+      const voteDownForm = document.querySelector("#article-feedback-form");
+
+      function hideForm() {
+        if (voteDownForm) voteDownForm.classList.add("hide");
+      }
+
+      function showForm() {
+        if (voteDownForm) voteDownForm.classList.remove("hide");
+      }
+
+      hideForm();
+
+      function mapReasonToTag(value) {
+        // Dropdown values are already stable tag strings (locale-independent).
+        if (!value) return null;
+        if (value === "worked_differently") return "i_wish_the_feature_worked_a_different_way";
+        return value;
+      }
+
+      function localeMapping(locale) {
+        const map = {
+          "en-us": "English",
+          "ar": "Arabic",
+          "zh-cn": "Traditional Chinese",
+          "zh-tw": "Chinese Simplified",
+          "vi": "Vietnamese"
+        };
+        return map[locale] || null;
+      }
+
+      async function submitRequest(e) {
+        const formData = new FormData(e.target);
+        const form = Object.fromEntries(formData);
+
+        const reason = form.reason || "";
+
+        let body = {
+          request: {
+            subject: form.subject,
+            brand_id: 10196148940815,
+            type: 'incident',
+            comment: { body: form.description },
+            custom_fields: [
+              { id: 14452856411279, value: form.url },
+              { id: 14452867281935, value: mapReasonToTag(form.reason) },
+              { id: 14452878632591, value: form.articleName },
+              { id: 14654804694671, value: form.categoryId },
+              { id: 14654902605967, value: form.sectionId },
+              { id: 14452892357135, value: form.articleLanguage }
+            ],
+            ticket_form_id: 14453131224975,
+          },
+        };
+
+        let headers = new Headers();
+        headers.append("Content-Type", "application/json");
+        headers.append("Accept", "application/json");
+
+        body.request.requester = { name: "Anonymous Article Feedback" }; //you can replace the name of the requester if need (e.g Help Center Feedback)
+
+        await fetch("/hc/api/internal/csrf_token.json")
+          .then((data) => data.json())
+          .then((res) => {
+            headers.append("X-CSRF-Token", res.current_session.csrf_token);
+            headers.append("X-REQUESTED-WITH", "XMLHttpRequest");
+          });
+
+        await fetch("/api/v2/requests.json", {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify(body),
+        }).then((res) => {
+          console.log('article feedback form response', res)
+          if (res.status == 201) {
+            // Hide votes section
+            const votesSection = document.getElementById('votes-section');
+            const noForm = document.getElementById('article-vote-no-content');
+            const yesContent = document.getElementById('article-vote-yes-content');
+
+            if (votesSection) votesSection.style.display = 'none';
+            if (noForm) noForm.hidden = true;
+            if (yesContent) yesContent.hidden = false;
+
+            // Optional: also hide the old successMessage container
+            if (successMessage) successMessage.classList.add("hide");
+          } else {
+            console.log("Error submitting request");
+          }
+        });
+      }
+
+      if (voteDownForm) {
+        voteDownForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          submitRequest(e);
+          return false;
+        });
+      }
+
+      if (voteButtonUp) {
+        voteButtonUp.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (successMessage) successMessage.classList.remove("hide");
+          hideForm();
+        });
+      }
+
+      if (voteButtonDown) {
+        voteButtonDown.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (successMessage) successMessage.classList.add("hide");
+          showForm();
+        });
+      }
+    }
+  };
+
+  // article sidebar mobile
+  document.addEventListener("DOMContentLoaded", () => {
+    const tocToggle = document.querySelector(".toc-toggle");
+    const backButton = document.querySelector(".back-btn");
+    const sidebar = document.querySelector(".article-sidebar");
+
+    if (!tocToggle || !sidebar) return;
+
+    const CHEVRON_UP = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M4 10L8 6L12 10" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+    const CHEVRON_DOWN = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M4 6L8 10L12 6" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+
+    // Inject chevron span
+    let chevronSpan = document.createElement("span");
+    chevronSpan.className = "btn-chevron";
+    chevronSpan.innerHTML = CHEVRON_DOWN;
+    tocToggle.appendChild(chevronSpan);
+
+
+    // Toggle sidebar on "In this article" click
+    tocToggle.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("open");
+      chevronSpan.innerHTML = isOpen ? CHEVRON_UP : CHEVRON_DOWN;
+      tocToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    // Back button functionality
+    if (backButton) {
+      backButton.addEventListener("click", function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "/hc";
+        }
+      });
+    }
+  });
+
+</script>
